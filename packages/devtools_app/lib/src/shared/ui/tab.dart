@@ -204,16 +204,25 @@ class _AnalyticsTabbedViewState extends State<AnalyticsTabbedView>
     final tabBar = OutlineDecoration.onlyBottom(
       child: SizedBox(
         height: defaultHeaderHeight,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            _AnalyticsTabBar(
-              tabs: widget.tabs.map((t) => t.tab).toList(),
-              tabController: _tabController,
-              staticSingleTab: widget.staticSingleTab,
-            ),
-            widget.trailingWidgets[_currentTabControllerIndex],
-          ],
+        // This [Material] is required so that ink effects (e.g. the hover
+        // highlight on the tabs) paint inside the [RoundedOutlinedBorder]'s
+        // clip below. Ink paints on the nearest ancestor [Material], so
+        // without this one the ink would paint on the screen-level [Material]
+        // above the clip and extend past the rounded corners. See
+        // https://github.com/flutter/devtools/issues/8936.
+        child: Material(
+          type: MaterialType.transparency,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              _AnalyticsTabBar(
+                tabs: widget.tabs.map((t) => t.tab).toList(),
+                tabController: _tabController,
+                staticSingleTab: widget.staticSingleTab,
+              ),
+              widget.trailingWidgets[_currentTabControllerIndex],
+            ],
+          ),
         ),
       ),
     );
